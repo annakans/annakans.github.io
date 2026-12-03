@@ -465,9 +465,7 @@ function renderCat(cat) {
 }
 tabsEl.innerHTML = cats.map(c => `<button class="tab" role="tab" type="button" data-cat="${c}">${c}</button>`).join("");
 tabsEl.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) renderCat(b.dataset.cat); });
-let startCat = cats[0];
-try { const saved = localStorage.getItem("ak-tab-en"); if (saved && VIDEOS[saved]) startCat = saved; } catch (e) {}
-renderCat(startCat);
+renderCat(cats[0]);
 
 /* фото-ленты */
 function renderPhotos(id, list, label, offset) {
